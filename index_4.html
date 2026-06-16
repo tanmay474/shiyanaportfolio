@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shiyana Fathima | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&family=Cormorant+Garamond:ital,wght@0,300;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --crimson:    #8B0000;
+      --rose:       #C41E3A;
+      --deep:       #3B0000;
+      --coffee:     #4A2C2A;
+      --parchment:  #F5E6D0;
+      --cream:      #FAF0E6;
+      --glass-bg:   rgba(255,255,255,0.07);
+      --glass-border: rgba(255,220,200,0.18);
+      --text-light: #FAF0E6;
+      --text-muted: #D4A89A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--deep);
+      color: var(--text-light);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ── PAPER TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.45;
+    }
+
+    /* ── BACKGROUND GRADIENT ── */
+    .bg-gradient {
+      position: fixed; inset: 0; z-index: -1;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%, #5C0A0A 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 80%, #3B0B0B 0%, transparent 60%),
+        radial-gradient(ellipse 100% 100% at 50% 50%, #1a0505 0%, #0d0202 100%);
+    }
+
+    /* ── FLOATING PETALS ── */
+    .petals-canvas {
+      position: fixed; inset: 0; z-index: 1;
+      pointer-events: none; overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      border-radius: 50% 0 50% 0;
+      opacity: 0;
+      animation: petalFall linear infinite;
+    }
+
+    @keyframes petalFall {
+      0%   { transform: translateY(-60px) rotate(0deg) scale(0.8); opacity: 0; }
+      10%  { opacity: 0.55; }
+      85%  { opacity: 0.4; }
+      100% { transform: translateY(110vh) rotate(540deg) scale(1.2); opacity: 0; }
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--deep); }
+    ::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 4px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 6%;
+      background: rgba(20,2,2,0.55);
+      backdrop-filter: blur(18px) saturate(1.4);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--parchment);
+    }
+    .nav-logo span { color: var(--rose); font-style: italic; }
+
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; left: 0; bottom: -4px;
+      width: 0; height: 1px;
+      background: var(--rose);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--parchment); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ── SECTIONS WRAPPER ── */
+    main { position: relative; z-index: 2; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 120px 6% 80px;
+      position: relative;
+    }
+
+    .hero-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 60px; max-width: 1100px; width: 100%;
+    }
+
+    .hero-text { flex: 1; }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--rose); margin-bottom: 22px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 36px; height: 1px; background: var(--rose);
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 5.2rem);
+      font-weight: 700;
+      line-height: 1.08;
+      color: var(--parchment);
+      margin-bottom: 12px;
+    }
+    .hero-name em {
+      display: block;
+      font-style: italic;
+      color: var(--rose);
+      font-weight: 400;
+    }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-meta {
+      display: flex; gap: 28px; flex-wrap: wrap; margin-bottom: 44px;
+    }
+    .meta-pill {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.08em;
+    }
+    .meta-pill svg { width: 14px; height: 14px; fill: var(--rose); flex-shrink: 0; }
+
+    .hero-cta {
+      display: inline-block;
+      padding: 13px 34px;
+      background: linear-gradient(135deg, var(--crimson), var(--rose));
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-radius: 40px;
+      box-shadow: 0 4px 28px rgba(196,30,58,0.4);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 40px rgba(196,30,58,0.55);
+    }
+
+    /* Hero flower medallion */
+    .hero-visual {
+      flex: 0 0 320px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+
+    .flower-ring {
+      width: 280px; height: 280px;
+      position: relative;
+      animation: slowSpin 30s linear infinite;
+    }
+    @keyframes slowSpin { to { transform: rotate(360deg); } }
+
+    .flower-ring svg {
+      width: 100%; height: 100%;
+      filter: drop-shadow(0 0 28px rgba(196,30,58,0.5));
+    }
+
+    .avatar-center {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--coffee), var(--crimson));
+      border: 3px solid rgba(255,200,180,0.25);
+      box-shadow: 0 0 40px rgba(139,0,0,0.6), inset 0 0 20px rgba(0,0,0,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; font-weight: 700;
+      color: var(--parchment);
+      letter-spacing: -0.02em;
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 90px 6%; max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase;
+      color: var(--rose); margin-bottom: 14px;
+    }
+    .section-label::after {
+      content: ''; flex: 1; max-width: 60px;
+      height: 1px; background: var(--rose); opacity: 0.5;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 600;
+      color: var(--parchment);
+      margin-bottom: 48px;
+    }
+
+    /* ── GLASS CARD ── */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px) saturate(1.2);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s, box-shadow 0.35s;
+    }
+    .glass-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,200,180,0.3), transparent);
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(139,0,0,0.25);
+    }
+
+    /* ── ABOUT ── */
+    #about { padding-top: 0; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .about-card-main {
+      grid-column: 1 / -1;
+      display: flex; gap: 32px; align-items: flex-start;
+    }
+
+    .about-text {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--text-muted);
+    }
+    .about-text strong { color: var(--parchment); font-weight: 700; }
+
+    .floral-divider {
+      width: 2px; flex-shrink: 0;
+      background: linear-gradient(to bottom, transparent, var(--rose), transparent);
+      align-self: stretch; min-height: 80px;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      text-align: center;
+      padding: 40px 24px;
+    }
+
+    .skill-icon {
+      width: 64px; height: 64px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(139,0,0,0.4), rgba(196,30,58,0.2));
+      border: 1px solid rgba(196,30,58,0.35);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .skill-icon svg { width: 28px; height: 28px; fill: var(--rose); }
+
+    .skill-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--parchment);
+      margin-bottom: 8px;
+    }
+    .skill-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── HOBBIES ── */
+    .hobbies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .hobby-card {
+      padding: 44px 32px;
+      position: relative;
+    }
+
+    .hobby-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: rgba(196,30,58,0.15);
+      line-height: 1;
+      margin-bottom: 12px;
+      letter-spacing: -0.04em;
+    }
+
+    .hobby-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--parchment);
+      margin-bottom: 10px;
+    }
+    .hobby-title em { color: var(--rose); font-style: italic; }
+
+    .hobby-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .hobby-petal {
+      position: absolute; top: 20px; right: 24px;
+      opacity: 0.2;
+    }
+    .hobby-petal svg { width: 48px; height: 48px; fill: var(--rose); }
+
+    /* ── EDUCATION ── */
+    .edu-card {
+      display: flex; gap: 28px; align-items: flex-start;
+    }
+
+    .edu-icon {
+      width: 56px; height: 56px; flex-shrink: 0;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--crimson), var(--coffee));
+      display: flex; align-items: center; justify-content: center;
+    }
+    .edu-icon svg { width: 26px; height: 26px; fill: var(--cream); }
+
+    .edu-body { flex: 1; }
+    .edu-label { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--rose); margin-bottom: 6px; }
+    .edu-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--parchment); margin-bottom: 4px; }
+    .edu-sub { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ── CONTACT ── */
+    #contact { padding-bottom: 120px; }
+
+    .contact-card {
+      text-align: center; padding: 60px 40px;
+    }
+
+    .contact-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      color: var(--parchment);
+      margin-bottom: 12px;
+    }
+
+    .contact-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+
+    .contact-badges {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    }
+
+    .contact-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 22px;
+      border: 1px solid var(--glass-border);
+      border-radius: 30px;
+      background: rgba(255,255,255,0.05);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .contact-badge:hover { border-color: var(--rose); color: var(--parchment); }
+    .contact-badge svg { width: 14px; height: 14px; fill: var(--rose); }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative; z-index: 2;
+      text-align: center;
+      padding: 24px 6%;
+      border-top: 1px solid rgba(255,200,180,0.08);
+      background: rgba(10,2,2,0.6);
+      backdrop-filter: blur(10px);
+    }
+    footer p {
+      font-size: 0.75rem;
+      color: rgba(212,168,154,0.5);
+      letter-spacing: 0.1em;
+    }
+    footer span { color: var(--rose); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── DECORATIVE CORNER FLOWERS ── */
+    .corner-bloom {
+      position: fixed; z-index: 1; pointer-events: none; opacity: 0.12;
+    }
+    .corner-bloom.tl { top: -20px; left: -20px; }
+    .corner-bloom.br { bottom: -20px; right: -20px; transform: rotate(180deg); }
+    .corner-bloom svg { width: 220px; height: 220px; fill: var(--rose); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero-inner { flex-direction: column-reverse; text-align: center; }
+      .hero-meta { justify-content: center; }
+      .hero-visual { flex: none; width: 220px; height: 220px; }
+      .flower-ring { width: 220px; height: 220px; }
+      .avatar-center { width: 120px; height: 120px; font-size: 2.2rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-card-main { flex-direction: column; gap: 16px; }
+      .floral-divider { width: 100%; height: 1px; min-height: auto; align-self: auto; }
+      nav { padding: 14px 4%; }
+      .nav-links { gap: 18px; }
+      .nav-links a { font-size: 0.72rem; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+    }
+
+    /* ── PROGRESS BAR ── */
+    .progress-bar {
+      position: fixed; top: 0; left: 0; z-index: 999;
+      height: 2px;
+      background: linear-gradient(90deg, var(--crimson), var(--rose), #FF6B6B);
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar" id="progress"></div>
+  <div class="bg-gradient"></div>
+
+  <!-- Corner blooms -->
+  <div class="corner-bloom tl">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(100,100)">
+        <ellipse rx="18" ry="50" transform="rotate(0)"  />
+        <ellipse rx="18" ry="50" transform="rotate(45)" />
+        <ellipse rx="18" ry="50" transform="rotate(90)" />
+        <ellipse rx="18" ry="50" transform="rotate(135)"/>
+        <circle r="20"/>
+      </g>
+    </svg>
+  </div>
+  <div class="corner-bloom br">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(100,100)">
+        <ellipse rx="18" ry="50" transform="rotate(0)"  />
+        <ellipse rx="18" ry="50" transform="rotate(45)" />
+        <ellipse rx="18" ry="50" transform="rotate(90)" />
+        <ellipse rx="18" ry="50" transform="rotate(135)"/>
+        <circle r="20"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Floating petals container -->
+  <div class="petals-canvas" id="petalsCanvas"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">S<span>F</span></div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#hobbies">Passions</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <div class="hero-eyebrow">Portfolio · 2025</div>
+          <h1 class="hero-name">
+            Shiyana
+            <em>Fathima</em>
+          </h1>
+          <p class="hero-tagline">Student · Model · Creative Soul</p>
+          <div class="hero-meta">
+            <div class="meta-pill">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Trivandrum, Kerala
+            </div>
+            <div class="meta-pill">
+              <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18V17l7 4 7-4v-5.82L23 9 12 3zm6 12.99l-6 3.43-6-3.43v-3.72L12 15l6-2.73v3.72z"/></svg>
+              Class XI Student
+            </div>
+            <div class="meta-pill">
+              <svg viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20zm0-18a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm-1 11H9V9h2v6zm4 0h-2V9h2v6z"/></svg>
+              Modelling & Content Creator
+            </div>
+          </div>
+          <a href="#about" class="hero-cta">Discover My World</a>
+        </div>
+
+        <div class="hero-visual">
+          <div class="flower-ring">
+            <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="petalGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%"   stop-color="#C41E3A" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#8B0000" stop-opacity="0.5"/>
+                </radialGradient>
+                <radialGradient id="innerGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%"   stop-color="#FF6B6B" stop-opacity="0.3"/>
+                  <stop offset="100%" stop-color="#8B0000" stop-opacity="0.1"/>
+                </radialGradient>
+              </defs>
+              <g transform="translate(150,150)">
+                <!-- outer petals -->
+                <ellipse rx="22" ry="68" transform="rotate(0)"   fill="url(#petalGrad)" opacity="0.85"/>
+                <ellipse rx="22" ry="68" transform="rotate(30)"  fill="url(#petalGrad)" opacity="0.75"/>
+                <ellipse rx="22" ry="68" transform="rotate(60)"  fill="url(#petalGrad)" opacity="0.85"/>
+                <ellipse rx="22" ry="68" transform="rotate(90)"  fill="url(#petalGrad)" opacity="0.75"/>
+                <ellipse rx="22" ry="68" transform="rotate(120)" fill="url(#petalGrad)" opacity="0.85"/>
+                <ellipse rx="22" ry="68" transform="rotate(150)" fill="url(#petalGrad)" opacity="0.75"/>
+                <!-- inner petals -->
+                <ellipse rx="14" ry="44" transform="rotate(15)"  fill="#FF6B6B" opacity="0.4"/>
+                <ellipse rx="14" ry="44" transform="rotate(45)"  fill="#FF6B6B" opacity="0.4"/>
+                <ellipse rx="14" ry="44" transform="rotate(75)"  fill="#FF6B6B" opacity="0.4"/>
+                <ellipse rx="14" ry="44" transform="rotate(105)" fill="#FF6B6B" opacity="0.4"/>
+                <ellipse rx="14" ry="44" transform="rotate(135)" fill="#FF6B6B" opacity="0.4"/>
+                <ellipse rx="14" ry="44" transform="rotate(165)" fill="#FF6B6B" opacity="0.4"/>
+                <!-- center glow -->
+                <circle r="35" fill="url(#innerGrad)"/>
+                <circle r="22" fill="rgba(196,30,58,0.25)"/>
+              </g>
+            </svg>
+          </div>
+          <div class="avatar-center">SF</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-label">Who I Am</div>
+      <h2 class="section-title">About Me</h2>
+      <div class="about-grid">
+        <div class="glass-card about-card-main reveal">
+          <div class="about-text">
+            <strong>Hello!</strong> I'm Shiyana Fathima, a passionate Class XI student from the vibrant city of <strong>Trivandrum, Kerala</strong>. I believe in expressing myself through art, style, and creativity — whether it's in front of a camera, on a stage, or across a screen.
+          </div>
+          <div class="floral-divider"></div>
+          <div class="about-text">
+            My life is a beautiful blend of academics and artistry. Modelling has taught me <strong>confidence and poise</strong>, while singing lets me pour my heart out. As a reel creator, I connect with the world through storytelling and visual expression — one frame at a time.
+          </div>
+        </div>
+        <div class="glass-card reveal" style="transition-delay:0.1s">
+          <div class="section-label" style="margin-bottom:10px">Location</div>
+          <p class="about-text" style="font-size:1.1rem">📍 <strong style="color:var(--parchment)">Trivandrum, Kerala</strong></p>
+          <p class="about-text" style="margin-top:8px;font-size:0.85rem">The City of God — where tradition meets creativity.</p>
+        </div>
+        <div class="glass-card reveal" style="transition-delay:0.2s">
+          <div class="section-label" style="margin-bottom:10px">Education</div>
+          <p class="about-text" style="font-size:1.1rem">🎓 <strong style="color:var(--parchment)">Class XI</strong></p>
+          <p class="about-text" style="margin-top:8px;font-size:0.85rem">Balancing books and bloom — growing every single day.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-label">What I Do</div>
+      <h2 class="section-title">Skills & Craft</h2>
+      <div class="skills-grid">
+
+        <div class="glass-card skill-card reveal">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+          </div>
+          <div class="skill-name">Modelling</div>
+          <div class="skill-desc">Bringing concepts to life through pose, expression, and presence. Every frame tells a story.</div>
+        </div>
+
+        <div class="glass-card skill-card reveal" style="transition-delay:0.1s">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+          </div>
+          <div class="skill-name">Reel Creation</div>
+          <div class="skill-desc">Crafting short-form visual stories with a flair for aesthetics, trends, and authentic expression.</div>
+        </div>
+
+        <div class="glass-card skill-card reveal" style="transition-delay:0.2s">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+          </div>
+          <div class="skill-name">Singing</div>
+          <div class="skill-desc">Music is my heartbeat. I find peace, passion, and joy in every melody I give voice to.</div>
+        </div>
+
+        <div class="glass-card skill-card reveal" style="transition-delay:0.3s">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+          </div>
+          <div class="skill-name">Content Creation</div>
+          <div class="skill-desc">Turning everyday moments into captivating digital content that resonates with audiences.</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- HOBBIES -->
+    <section id="hobbies">
+      <div class="section-label">My Passions</div>
+      <h2 class="section-title">What Lights Me Up</h2>
+      <div class="hobbies-grid">
+
+        <div class="glass-card hobby-card reveal">
+          <div class="hobby-petal">
+            <svg viewBox="0 0 60 60"><g transform="translate(30,30)"><ellipse rx="8" ry="22" transform="rotate(0)"/><ellipse rx="8" ry="22" transform="rotate(60)"/><ellipse rx="8" ry="22" transform="rotate(120)"/><circle r="8"/></g></svg>
+          </div>
+          <div class="hobby-number">01</div>
+          <div class="hobby-title"><em>Singing</em></div>
+          <div class="hobby-desc">There's something magical about the way a song can carry an emotion across time and space. I love losing myself in melodies — classical, contemporary, everything in between.</div>
+        </div>
+
+        <div class="glass-card hobby-card reveal" style="transition-delay:0.15s">
+          <div class="hobby-petal">
+            <svg viewBox="0 0 60 60"><g transform="translate(30,30)"><ellipse rx="8" ry="22" transform="rotate(0)"/><ellipse rx="8" ry="22" transform="rotate(60)"/><ellipse rx="8" ry="22" transform="rotate(120)"/><circle r="8"/></g></svg>
+          </div>
+          <div class="hobby-number">02</div>
+          <div class="hobby-title"><em>Reel</em> Creator</div>
+          <div class="hobby-desc">I see the world as a collection of beautiful micro-moments. Through reels, I capture those moments and share them — blending creativity, aesthetics, and personality.</div>
+        </div>
+
+        <div class="glass-card hobby-card reveal" style="transition-delay:0.3s">
+          <div class="hobby-petal">
+            <svg viewBox="0 0 60 60"><g transform="translate(30,30)"><ellipse rx="8" ry="22" transform="rotate(0)"/><ellipse rx="8" ry="22" transform="rotate(60)"/><ellipse rx="8" ry="22" transform="rotate(120)"/><circle r="8"/></g></svg>
+          </div>
+          <div class="hobby-number">03</div>
+          <div class="hobby-title"><em>Modelling</em></div>
+          <div class="hobby-desc">Every photoshoot is a collaboration between vision and reality. I bring characters, concepts, and emotions to life through the art of modelling and self-expression.</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="section-label">Academic Life</div>
+      <h2 class="section-title">Education</h2>
+      <div class="glass-card reveal">
+        <div class="edu-card">
+          <div class="edu-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18V17l7 4 7-4v-5.82L23 9 12 3zm6 12.99l-6 3.43-6-3.43v-3.72L12 15l6-2.73v3.72z"/></svg>
+          </div>
+          <div class="edu-body">
+            <div class="edu-label">Currently Enrolled · 2024 – 2025</div>
+            <div class="edu-title">Higher Secondary Education — Class XI</div>
+            <div class="edu-sub">Trivandrum, Kerala · Building a strong academic foundation while nurturing creativity, expression, and personal growth. Each subject is a new horizon to explore.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Let's Connect</h2>
+      <div class="glass-card contact-card reveal">
+        <!-- Decorative mini flower -->
+        <svg style="margin:0 auto 24px;display:block;opacity:0.35" width="48" height="48" viewBox="0 0 60 60">
+          <g transform="translate(30,30)">
+            <ellipse rx="7" ry="20" transform="rotate(0)"   fill="#C41E3A"/>
+            <ellipse rx="7" ry="20" transform="rotate(45)"  fill="#C41E3A"/>
+            <ellipse rx="7" ry="20" transform="rotate(90)"  fill="#C41E3A"/>
+            <ellipse rx="7" ry="20" transform="rotate(135)" fill="#C41E3A"/>
+            <circle r="8" fill="#8B0000"/>
+          </g>
+        </svg>
+        <h3>Say Hello to Shiyana ✨</h3>
+        <p>
+          Whether you're looking for a collaboration, have a modelling opportunity, or simply want to share some music — I'd love to hear from you. Based in Trivandrum, open to conversations.
+        </p>
+        <div class="contact-badges">
+          <div class="contact-badge">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+            Trivandrum, Kerala
+          </div>
+          <div class="contact-badge">
+            <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18V17l7 4 7-4v-5.82L23 9 12 3zm6 12.99l-6 3.43-6-3.43v-3.72L12 15l6-2.73v3.72z"/></svg>
+            Class XI Student
+          </div>
+          <div class="contact-badge">
+            <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+            Open to Collabs
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Crafted with <span>♥</span> · Shiyana Fathima · Trivandrum, Kerala · <span>2025</span></p>
+  </footer>
+
+  <script>
+    /* ─── FLOATING PETALS ─── */
+    const canvas = document.getElementById('petalsCanvas');
+    const petalColors = [
+      'rgba(196,30,58,0.55)',
+      'rgba(139,0,0,0.45)',
+      'rgba(255,100,100,0.35)',
+      'rgba(180,50,70,0.5)',
+      'rgba(240,180,160,0.3)',
+    ];
+
+    function createPetal() {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      const size = 8 + Math.random() * 18;
+      const x    = Math.random() * 100;
+      const dur  = 10 + Math.random() * 18;
+      const delay= Math.random() * -20;
+      const color = petalColors[Math.floor(Math.random() * petalColors.length)];
+      const rot  = Math.random() * 180;
+
+      p.style.cssText = `
+        width:${size}px; height:${size * 0.65}px;
+        left:${x}vw;
+        background:${color};
+        border-radius:${50 + Math.random()*30}% ${Math.random()*30}% ${50+Math.random()*30}% ${Math.random()*30}%;
+        animation-duration:${dur}s;
+        animation-delay:${delay}s;
+        transform:rotate(${rot}deg);
+        backdrop-filter: blur(2px);
+        box-shadow: 0 0 6px ${color};
+      `;
+      canvas.appendChild(p);
+    }
+
+    for (let i = 0; i < 38; i++) createPetal();
+
+    /* ─── SCROLL PROGRESS ─── */
+    const progressBar = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.body.scrollHeight - window.innerHeight;
+      progressBar.style.width = (scrollTop / docHeight * 100) + '%';
+    }, { passive: true });
+
+    /* ─── SCROLL REVEAL ─── */
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => io.observe(r));
+
+    /* ─── SMOOTH NAV HIGHLIGHT ─── */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(a => {
+            a.style.color = a.getAttribute('href') === '#' + entry.target.id
+              ? 'var(--parchment)' : '';
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(s => sectionObserver.observe(s));
+
+    /* ─── GLASS CARD PARALLAX TILT ─── */
+    document.querySelectorAll('.glass-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width  - 0.5;
+        const y = (e.clientY - rect.top)  / rect.height - 0.5;
+        card.style.transform = `perspective(600px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  </script>
+</body>
+</html>
